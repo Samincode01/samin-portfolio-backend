@@ -69,6 +69,16 @@ export function createApp(customAuth = null) {
   // REST API routes
   app.use("/api", apiRoutes);
 
+  // Root health-check route
+  app.get("/", (_req, res) => {
+    res.status(200).json({
+      success: true,
+      message: "Samin Portfolio Backend API is running.",
+      status: "ok",
+      timestamp: new Date().toISOString(),
+    });
+  });
+
   // 404 & centralized error handler
   app.use(notFoundHandler);
   app.use(errorHandler);
