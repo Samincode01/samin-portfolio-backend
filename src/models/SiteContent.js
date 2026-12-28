@@ -16,6 +16,14 @@ const badgeSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const footerQuickLinkSchema = new mongoose.Schema(
+  {
+    label: { type: String, required: true, trim: true },
+    href: { type: String, required: true, trim: true },
+  },
+  { _id: false }
+);
+
 const siteContentSchema = new mongoose.Schema(
   {
     singletonKey: {
@@ -73,6 +81,24 @@ const siteContentSchema = new mongoose.Schema(
     resumeUrl: { type: String, default: "/resume/resume.pdf", trim: true },
     resumeFileName: { type: String, default: "resume.pdf", trim: true },
     heroImage: { type: String, default: "/images/hero.jpg", trim: true },
+    footerBrandName: { type: String, default: "SAMIN", trim: true },
+    footerDescription: { type: String, default: "", trim: true },
+    footerQuickLinksHeading: {
+      type: String,
+      default: "QUICK LINKS",
+      trim: true,
+    },
+    footerSocialLinksHeading: {
+      type: String,
+      default: "SOCIAL LINKS",
+      trim: true,
+    },
+    footerQuickLinks: { type: [footerQuickLinkSchema], default: [] },
+    footerCopyright: {
+      type: String,
+      default: "Copyright © {year} by SAMIN | All Rights Reserved.",
+      trim: true,
+    },
   },
   {
     timestamps: true,

@@ -98,6 +98,27 @@ const partialSocialLinksSchema = z.object({
   facebook: httpUrlOrEmpty.optional(),
 });
 
+const footerQuickLinkSchema = z.object({
+  label: z.string().trim().min(1, "Link label is required").max(80),
+  href: z
+    .string()
+    .trim()
+    .min(1, "Link href is required")
+    .max(300)
+    .refine(
+      (val) => {
+        if (val.startsWith("/") || val.startsWith("#")) return !/\s/.test(val);
+        try {
+          const parsed = new URL(val);
+          return parsed.protocol === "http:" || parsed.protocol === "https:";
+        } catch {
+          return false;
+        }
+      },
+      { message: "Href must be a relative path, hash link, or http(s) URL" }
+    ),
+});
+
 export const siteContentSchema = z.object({
   hero: z.object({
     headline: z.string().trim().min(1, "Hero headline is required").max(200),
@@ -162,6 +183,27 @@ export const siteContentSchema = z.object({
   resumeUrl: resumeUrlOrEmpty.optional().default("/resume/resume.pdf"),
   resumeFileName: z.string().trim().max(200).optional().default("resume.pdf"),
   heroImage: mediaOrEmpty.optional().default("/images/hero.jpg"),
+  footerBrandName: z.string().trim().max(100).optional().default("SAMIN"),
+  footerDescription: z.string().trim().max(600).optional().default(""),
+  footerQuickLinksHeading: z
+    .string()
+    .trim()
+    .max(100)
+    .optional()
+    .default("QUICK LINKS"),
+  footerSocialLinksHeading: z
+    .string()
+    .trim()
+    .max(100)
+    .optional()
+    .default("SOCIAL LINKS"),
+  footerQuickLinks: z.array(footerQuickLinkSchema).max(20).optional().default([]),
+  footerCopyright: z
+    .string()
+    .trim()
+    .max(300)
+    .optional()
+    .default("Copyright © {year} by SAMIN | All Rights Reserved."),
 });
 
 export const updateSiteContentSchema = z
@@ -220,6 +262,12 @@ export const updateSiteContentSchema = z
     resumeUrl: resumeUrlOrEmpty.optional(),
     resumeFileName: z.string().trim().max(200).optional(),
     heroImage: mediaOrEmpty.optional(),
+    footerBrandName: z.string().trim().max(100).optional(),
+    footerDescription: z.string().trim().max(600).optional(),
+    footerQuickLinksHeading: z.string().trim().max(100).optional(),
+    footerSocialLinksHeading: z.string().trim().max(100).optional(),
+    footerQuickLinks: z.array(footerQuickLinkSchema).max(20).optional(),
+    footerCopyright: z.string().trim().max(300).optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one site content section must be provided",

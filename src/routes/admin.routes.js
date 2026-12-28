@@ -24,6 +24,14 @@ import {
   updateSkillSchema,
 } from "../validators/skill.validator.js";
 import {
+  createExperienceSchema,
+  updateExperienceSchema,
+} from "../validators/experience.validator.js";
+import {
+  createEducationSchema,
+  updateEducationSchema,
+} from "../validators/education.validator.js";
+import {
   allowAdminSchema,
   revokeAdminSchema,
 } from "../validators/access.validator.js";
@@ -61,6 +69,18 @@ import {
   updateSkill,
   deleteSkill,
 } from "../controllers/skill.controller.js";
+import {
+  getAdminExperiences,
+  createExperience,
+  updateExperience,
+  deleteExperience,
+} from "../controllers/experience.controller.js";
+import {
+  getAdminEducation,
+  createEducation,
+  updateEducation,
+  deleteEducation,
+} from "../controllers/education.controller.js";
 import {
   getAccessOverview,
   allowAdmin,
@@ -162,6 +182,36 @@ router.delete(
   "/skills/:id",
   validate(objectIdParamSchema, "params"),
   deleteSkill
+);
+
+// Experience
+router.get("/experiences", getAdminExperiences);
+router.post("/experiences", validate(createExperienceSchema), createExperience);
+router.put(
+  "/experiences/:id",
+  validate(objectIdParamSchema, "params"),
+  validate(updateExperienceSchema),
+  updateExperience
+);
+router.delete(
+  "/experiences/:id",
+  validate(objectIdParamSchema, "params"),
+  deleteExperience
+);
+
+// Education
+router.get("/education", getAdminEducation);
+router.post("/education", validate(createEducationSchema), createEducation);
+router.put(
+  "/education/:id",
+  validate(objectIdParamSchema, "params"),
+  validate(updateEducationSchema),
+  updateEducation
+);
+router.delete(
+  "/education/:id",
+  validate(objectIdParamSchema, "params"),
+  deleteEducation
 );
 
 // Admin Access & Allowed Users
