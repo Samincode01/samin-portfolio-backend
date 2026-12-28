@@ -161,6 +161,7 @@ export const siteContentSchema = z.object({
   }),
   resumeUrl: resumeUrlOrEmpty.optional().default("/resume/resume.pdf"),
   resumeFileName: z.string().trim().max(200).optional().default("resume.pdf"),
+  heroImage: mediaOrEmpty.optional().default("/images/hero.jpg"),
 });
 
 export const updateSiteContentSchema = z
@@ -218,6 +219,7 @@ export const updateSiteContentSchema = z
       .optional(),
     resumeUrl: resumeUrlOrEmpty.optional(),
     resumeFileName: z.string().trim().max(200).optional(),
+    heroImage: mediaOrEmpty.optional(),
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one site content section must be provided",

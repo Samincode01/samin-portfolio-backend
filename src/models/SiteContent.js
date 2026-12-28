@@ -72,6 +72,7 @@ const siteContentSchema = new mongoose.Schema(
     },
     resumeUrl: { type: String, default: "/resume/resume.pdf", trim: true },
     resumeFileName: { type: String, default: "resume.pdf", trim: true },
+    heroImage: { type: String, default: "/images/hero.jpg", trim: true },
   },
   {
     timestamps: true,
